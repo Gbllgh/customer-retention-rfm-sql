@@ -1,0 +1,15 @@
+# PostgreSQL 16 that runs the whole analysis on first start.
+# First create data/raw/online_retail_ii.csv with: python src/convert_xlsx.py --download
+services:
+  db:
+    image: postgres:16
+    container_name: retail_rfm
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: retail
+    ports:
+      - "55434:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d:ro
+      - ./data/raw:/data:ro
