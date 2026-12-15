@@ -79,11 +79,18 @@ Without Docker: see the comment in `build_analysis.sql`.
 
 ## 📁 Structure
 ```
-├── sql/01_load → 06_tests
-├── src/convert_xlsx.py     # Excel (2 sheets) -> CSV
+├── .github/workflows/build-and-test.yml   # CI: Postgres service + full build on synthetic data
+├── sql/
+│   ├── 01_load.sql   02_clean.sql   03_cohort_retention.sql
+│   └── 04_rfm.sql    05_ltv.sql     06_tests.sql
+├── src/convert_xlsx.py     # downloads the UCI Excel (2 sheets) -> CSV
 ├── src/plot_results.py     # charts for this README
-├── build_analysis.sql      # local run
-└── docker-compose.yml
+├── tests/make_fixture.py   # synthetic CSV with the UCI schema and its quirks (used by CI)
+├── images/                 # charts used in this README
+├── data/raw/               # online_retail_ii.csv (not versioned)
+├── build_analysis.sql      # runs everything locally
+├── docker-compose.yml      # PostgreSQL 16 on port 55434
+└── requirements.txt        # Python helpers (pandas, matplotlib, openpyxl)
 ```
 
 ## 📜 Data License
